@@ -20,4 +20,4 @@ Security problems don't go in issues: see [SECURITY.md](SECURITY.md).
   pull request, and is reviewed before it's merged.
 
 By contributing, you agree that your contribution is licensed under this
-repository's licence.
+repository's licence, [MIT-0](LICENSE).
