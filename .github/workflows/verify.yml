@@ -25,11 +25,11 @@ jobs:
     outputs:
       snippets: ${{ steps.pick.outputs.snippets }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
       - id: pick
         name: Choose snippets to verify
         env:
@@ -58,10 +58,10 @@ jobs:
   self-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
       - run: uv tool run --from 'ruff>=0.16' ruff check tools
       - run: uv tool run --from 'ruff>=0.16' ruff format --check tools
       - run: >-
@@ -83,10 +83,10 @@ jobs:
         resolution: [highest, lowest-direct]
     name: ${{ matrix.snippet }} (${{ matrix.resolution }})
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         with:
           enable-cache: true
           cache-dependency-glob: "snippets/${{ matrix.snippet }}/*.py"
@@ -96,7 +96,7 @@ jobs:
           RESOLUTION: ${{ matrix.resolution }}
         run: uv run tools/verify.py "$SNIPPET" --resolution "$RESOLUTION" --json-out "status/$SNIPPET-$RESOLUTION.json"
       - if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: status-${{ matrix.snippet }}-${{ matrix.resolution }}
           path: status/
@@ -111,25 +111,25 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v8.1.0
-      - uses: actions/download-artifact@v8
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: status-*
           path: status
           merge-multiple: true
       - name: Merge status
         run: uv run tools/verify.py --merge status --json-out status.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: status
           path: status.json
           retention-days: 90
       - name: Open or update rot issue
         if: needs.verify.result == 'failure'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
             const fs = require("fs");
@@ -159,7 +159,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: status
           path: out
@@ -222,7 +222,7 @@ jobs:
     # it prints snippet names and lint findings, nothing from the site repo.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
       - name: Look for the site token
@@ -237,7 +237,7 @@ jobs:
           fi
       - name: Check out the site's importer
         if: steps.token.outputs.present == 'true'
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: Darkflib/mikepreston.org
           token: ${{ secrets.SITE_READ_TOKEN }}
@@ -246,7 +246,7 @@ jobs:
             api
             public
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v8.1.0
+      - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
         if: steps.token.outputs.present == 'true'
       - name: Import and lint as the site would
         if: steps.token.outputs.present == 'true'
